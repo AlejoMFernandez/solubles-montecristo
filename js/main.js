@@ -15,8 +15,8 @@
     if (fotoHero && !fotoHero.complete) {
       listos.push(new Promise(function (r) { fotoHero.addEventListener('load', r, { once: true }); fotoHero.addEventListener('error', r, { once: true }); }));
     }
-    var minimo = new Promise(function (r) { setTimeout(r, 1500); });
-    var tope = new Promise(function (r) { setTimeout(r, 2600); });
+    var minimo = new Promise(function (r) { setTimeout(r, 1750); });
+    var tope = new Promise(function (r) { setTimeout(r, 2800); });
     Promise.race([Promise.all(listos.concat(minimo)), tope]).then(function () {
       var intro = $('.intro');
       if (intro) { intro.style.animation = 'introFuera .7s cubic-bezier(.2,.7,.2,1) forwards'; }
@@ -105,6 +105,7 @@
   var info = $('.ficha__info');
   var circulo = $('.ficha__circulo');
   var actual = 'entera';
+  var actualPres = '800';
 
   function reanimar(el) { el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); }
 
@@ -117,6 +118,12 @@
       return '<div class="dato"><strong>' + d[0] + '</strong><span>' + d[1] + '</span></div>';
     }).join('');
     $$('#ficha-pres button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pres === pr.id)); });
+    actualPres = pr.id;
+    $$('.flota').forEach(function (f) {
+      var on = f.dataset.p === prod && f.dataset.pres === pr.id;
+      f.classList.toggle('activa', on);
+      f.setAttribute('aria-pressed', String(on));
+    });
   }
 
   function mostrar(prod, animar) {
@@ -164,6 +171,15 @@
     $('#ficha-pres').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-pres]');
       if (b && b.getAttribute('aria-pressed') !== 'true') mostrarPres(actual, b.dataset.pres, true);
+    });
+    $$('.flota').forEach(function (f) {
+      f.addEventListener('click', function () {
+        if (f.dataset.p !== actual) mostrar(f.dataset.p, true);
+        mostrarPres(f.dataset.p, f.dataset.pres, true);
+        var ficha = $('.ficha');
+        var r = ficha.getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.6 || r.bottom < 0) ficha.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
     $$('[data-tab]').forEach(function (a) {
       a.addEventListener('click', function () { mostrar(a.dataset.tab, true); });

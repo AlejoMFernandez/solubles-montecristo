@@ -29,7 +29,7 @@
   (function(){var d=document.documentElement;d.classList.add('js');
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('con-intro');}})();
 </script>
-<link rel="stylesheet" href="css/estilos.css?v=1">
+<link rel="stylesheet" href="css/estilos.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,9 +61,15 @@
 <body>
 
 <div class="intro" aria-hidden="true">
+  <div class="intro__escena">
+    <img class="intro__pack intro__pack--1" src="img/descremada-sobre-sm.webp" alt="" width="326" height="480">
+    <img class="intro__pack intro__pack--2" src="img/entera-800-sm.webp" alt="" width="377" height="480">
+    <img class="intro__pack intro__pack--3" src="img/montelacteos-800-sm.webp" alt="" width="362" height="480">
+    <span class="intro__piso"></span>
+  </div>
   <div class="intro__marca">
     <img src="img/logo.webp" alt="" width="440" height="120">
-    <span class="intro__frase">De Monte Cristo, Córdoba</span>
+    <span class="intro__frase">Leche que rinde en serio</span>
   </div>
   <div class="intro__leche"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q 180 0 360 30 T 720 30 T 1080 30 T 1440 30 V60 H0 Z"/></svg></div>
 </div>
@@ -116,7 +122,18 @@
     </picture>
     <figcaption class="hero__chip"><span></span>Nuestra planta · Monte Cristo, Córdoba</figcaption>
   </figure>
+  <div class="hero__packs" aria-hidden="true">
+    <img class="hp hp--1" src="img/descremada-sobre-sm.webp" alt="" width="326" height="480">
+    <img class="hp hp--2" src="img/entera-800-sm.webp" alt="" width="377" height="480">
+    <img class="hp hp--3" src="img/montelacteos-800-sm.webp" alt="" width="362" height="480">
+  </div>
 </section>
+
+<!-- CINTAS -->
+<div class="cintas" aria-hidden="true">
+  <div class="cinta cinta--celeste"><div class="cinta__pista"><span>Hecha en Córdoba</span><i></i><span>Entera y descremada</span><i></i><span>Hecha en Córdoba</span><i></i><span>Entera y descremada</span><i></i><span>Hecha en Córdoba</span><i></i><span>Entera y descremada</span><i></i></div></div>
+  <div class="cinta cinta--azul"><div class="cinta__pista"><span>Rinde hasta 6 litros</span><i></i><span>Vitaminas A y D</span><i></i><span>Desde Monte Cristo</span><i></i><span>Rinde hasta 6 litros</span><i></i><span>Vitaminas A y D</span><i></i><span>Desde Monte Cristo</span><i></i></div></div>
+</div>
 
 <!-- MARCAS -->
 <section class="seccion marcas" id="marcas">
@@ -153,11 +170,20 @@
 
 <!-- PRODUCTOS -->
 <section class="seccion productos" id="productos">
+  <svg class="ola ola--arriba" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 V30 Q 360 -10 720 30 T 1440 30 V60 Z"/></svg>
   <div class="contenedor">
-    <header class="titulo rv">
+    <header class="titulo titulo--centro rv">
       <p class="cursiva">Elegí la tuya</p>
       <h2>Nuestros productos</h2>
+      <p class="titulo__ayuda">Tocá un paquete para ver su ficha</p>
     </header>
+    <div class="flotan rv" role="group" aria-label="Elegí un producto">
+      <button class="flota" type="button" data-p="descremada" aria-label="Descremada en sobre de 5 g" data-pres="sobre" style="--d:.2s;--r:-8deg"><img src="img/descremada-sobre-sm.webp" alt="" width="326" height="480" loading="lazy"><span class="flota__tag">Descremada · sobre<small>5 g</small></span></button>
+      <button class="flota" type="button" data-p="entera" aria-label="Entera 400 g" data-pres="400" style="--d:.9s;--r:-3deg"><img src="img/entera-400-sm.webp" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 400 g<small>rinde 3 L</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Monte Lácteos 800 g" data-p="monte" data-pres="800" style="--d:0s;--r:4deg"><img src="img/montelacteos-800-sm.webp" alt="" width="362" height="480" loading="lazy"><span class="flota__tag flota__tag--rojo">Monte Lácteos · 800 g<small>vitaminas A D C E</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Entera 800 g" data-p="entera" data-pres="800" style="--d:1.4s;--r:6deg"><img src="img/entera-800-sm.webp" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 800 g<small>rinde 6 L</small></span></button>
+      <button class="flota" type="button" data-p="descremada" aria-label="Descremada, caja de 30 sobres" data-pres="caja" style="--d:.6s;--r:-6deg"><img src="img/descremada-caja-sm.webp" alt="" width="400" height="462" loading="lazy"><span class="flota__tag">Descremada · caja<small>30 sobres</small></span></button>
+    </div>
     <div class="ficha rv">
       <div class="ficha__tabs" role="tablist" aria-label="Productos">
         <button role="tab" type="button" id="tab-entera" aria-controls="ficha-panel" aria-selected="true" data-prod="entera">Leche entera</button>
@@ -184,6 +210,7 @@
     </div>
     <p class="aviso-legal">Monte Lácteos es un polvo para preparar bebida láctea. No es leche ni sustituto de la leche.</p>
   </div>
+  <svg class="ola ola--abajo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 V30 Q 360 70 720 30 T 1440 30 V0 Z"/></svg>
 </section>
 
 <!-- PROCESO -->
@@ -295,6 +322,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=1" defer></script>
+<script src="js/main.js?v=2" defer></script>
 </body>
 </html>
