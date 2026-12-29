@@ -1,0 +1,195 @@
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- intro + entrada de la portada ---------- */
+  function arrancar() {
+    if (html.classList.contains('arranca')) return;
+    html.classList.add('listo', 'arranca');
+  }
+  if (html.classList.contains('con-intro')) {
+    var fotoHero = $('.hero__foto img');
+    var listos = [document.fonts ? document.fonts.ready : Promise.resolve()];
+    if (fotoHero && !fotoHero.complete) {
+      listos.push(new Promise(function (r) { fotoHero.addEventListener('load', r, { once: true }); fotoHero.addEventListener('error', r, { once: true }); }));
+    }
+    var minimo = new Promise(function (r) { setTimeout(r, 1500); });
+    var tope = new Promise(function (r) { setTimeout(r, 2600); });
+    Promise.race([Promise.all(listos.concat(minimo)), tope]).then(function () {
+      var intro = $('.intro');
+      if (intro) { intro.style.animation = 'introFuera .7s cubic-bezier(.2,.7,.2,1) forwards'; }
+      setTimeout(arrancar, 250);
+      setTimeout(function () { if (intro) intro.remove(); }, 900);
+    });
+  } else {
+    requestAnimationFrame(arrancar);
+  }
+
+  /* ---------- menú del celu ---------- */
+  var botonMenu = $('.barra__menu');
+  var menu = $('#menu');
+  function cerrarMenu() {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    botonMenu.setAttribute('aria-expanded', 'false');
+    botonMenu.setAttribute('aria-label', 'Abrir menú');
+    document.body.style.overflow = '';
+  }
+  if (botonMenu && menu) {
+    botonMenu.addEventListener('click', function () {
+      var abrir = menu.hidden;
+      menu.hidden = !abrir;
+      botonMenu.setAttribute('aria-expanded', String(abrir));
+      botonMenu.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+      document.body.style.overflow = abrir ? 'hidden' : '';
+    });
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(); });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) cerrarMenu(); });
+  }
+
+  /* ---------- entradas al scrollear ---------- */
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('visto'); });
+  }
+
+  /* ---------- ficha de productos ---------- */
+  var PRODUCTOS = {
+    entera: {
+      marca: 'Lácteos Monte Cristo',
+      nombre: 'Leche en polvo entera',
+      desc: 'Fortificada con vitaminas A y D. [Descripción que pasa Paula]',
+      circulo: '#CFE6FB',
+      pres: [
+        { id: '400', label: '400 g', img: 'img/entera-400.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 400 g', datos: [['3 L', 'rinde el paquete'], ['A + D', 'vitaminas']] },
+        { id: '800', label: '800 g', img: 'img/entera-800.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 800 g', datos: [['6 L', 'rinde el paquete'], ['A + D', 'vitaminas']] }
+      ],
+      inicial: '800'
+    },
+    descremada: {
+      marca: 'Lácteos Monte Cristo',
+      nombre: 'Leche en polvo descremada instantánea',
+      desc: 'Instantánea, en sobre individual o caja de 30. [Descripción que pasa Paula]',
+      circulo: '#D8EFDF',
+      pres: [
+        { id: 'sobre', label: 'Sobre 5 g', img: 'img/descremada-sobre.webp', alt: 'Leche en polvo descremada instantánea, sobre de 5 g', datos: [['5 g', 'por sobre'], ['Instantánea', 'se disuelve rápido']] },
+        { id: 'caja', label: 'Caja de 30', img: 'img/descremada-caja.webp', alt: 'Caja de 30 sobres de leche descremada instantánea', datos: [['30', 'sobres de 5 g'], ['150 g', 'por caja']] }
+      ],
+      inicial: 'caja'
+    },
+    monte: {
+      marca: 'Monte Lácteos',
+      nombre: 'Bebida láctea fortificada',
+      desc: 'Polvo para preparar bebida láctea, fortificado con vitaminas A, D, C y E. No es sustituto de la leche. [Descripción que pasa Paula]',
+      circulo: '#FBD9DA',
+      pres: [
+        { id: '800', label: '800 g', img: 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['6 L', 'rinde el paquete'], ['A·D·C·E', 'vitaminas']] }
+      ],
+      inicial: '800'
+    }
+  };
+
+  var tabs = $$('.ficha__tabs [role="tab"]');
+  var panel = $('#ficha-panel');
+  var img = $('#ficha-img');
+  var info = $('.ficha__info');
+  var circulo = $('.ficha__circulo');
+  var actual = 'entera';
+
+  function reanimar(el) { el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra'); }
+
+  function mostrarPres(prod, presId, animar) {
+    var p = PRODUCTOS[prod];
+    var pr = p.pres.filter(function (x) { return x.id === presId; })[0] || p.pres[0];
+    img.src = pr.img; img.alt = pr.alt;
+    if (animar) reanimar(img);
+    $('#ficha-datos').innerHTML = pr.datos.map(function (d) {
+      return '<div class="dato"><strong>' + d[0] + '</strong><span>' + d[1] + '</span></div>';
+    }).join('');
+    $$('#ficha-pres button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.pres === pr.id)); });
+  }
+
+  function mostrar(prod, animar) {
+    var p = PRODUCTOS[prod]; if (!p) return;
+    actual = prod;
+    tabs.forEach(function (t) {
+      var sel = t.dataset.prod === prod;
+      t.setAttribute('aria-selected', String(sel));
+      t.tabIndex = sel ? 0 : -1;
+      if (sel) panel.setAttribute('aria-labelledby', t.id);
+    });
+    $('#ficha-marca').textContent = p.marca;
+    $('#ficha-nombre').textContent = p.nombre;
+    $('#ficha-desc').textContent = p.desc;
+    circulo.style.backgroundColor = p.circulo;
+    $('#ficha-pres').innerHTML = p.pres.map(function (x) {
+      return '<button type="button" data-pres="' + x.id + '" aria-pressed="false">' + x.label + '</button>';
+    }).join('');
+    mostrarPres(prod, p.inicial, animar);
+    if (animar) reanimar(info);
+  }
+
+  if (panel) {
+    // precargar las fotos grandes de la ficha cuando la sección se acerca
+    var precargado = false;
+    function precargar() {
+      if (precargado) return; precargado = true;
+      Object.keys(PRODUCTOS).forEach(function (k) { PRODUCTOS[k].pres.forEach(function (x) { var i = new Image(); i.src = x.img; }); });
+    }
+    if ('IntersectionObserver' in window) {
+      var iop = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { precargar(); iop.disconnect(); } }, { rootMargin: '600px' });
+      iop.observe(panel);
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { if (t.dataset.prod !== actual) mostrar(t.dataset.prod, true); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!n) return;
+        e.preventDefault();
+        var sig = tabs[(i + n + tabs.length) % tabs.length];
+        sig.focus(); mostrar(sig.dataset.prod, true);
+      });
+    });
+    $('#ficha-pres').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-pres]');
+      if (b && b.getAttribute('aria-pressed') !== 'true') mostrarPres(actual, b.dataset.pres, true);
+    });
+    $$('[data-tab]').forEach(function (a) {
+      a.addEventListener('click', function () { mostrar(a.dataset.tab, true); });
+    });
+    mostrar('entera', false);
+  }
+
+  /* ---------- formulario: arma el mail ---------- */
+  var form = $('#form-contacto');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nota = $('#form-nota');
+      var d = new FormData(form);
+      var nombre = (d.get('nombre') || '').trim();
+      var mail = (d.get('email') || '').trim();
+      var msj = (d.get('mensaje') || '').trim();
+      if (!nombre || !mail || !msj || !form.email.checkValidity()) {
+        nota.textContent = 'Completá tu nombre, un mail válido y el mensaje.';
+        (!nombre ? form.nombre : !mail || !form.email.checkValidity() ? form.email : form.mensaje).focus();
+        return;
+      }
+      var asunto = 'Consulta desde la web · ' + nombre;
+      var cuerpo = msj + '\n\n' + nombre + '\n' + mail;
+      window.location.href = 'mailto:info@solublesmontecristo.com.ar?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+      nota.textContent = 'Se abrió tu programa de mail con la consulta lista para enviar.';
+    });
+  }
+})();
