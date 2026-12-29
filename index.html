@@ -23,13 +23,311 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-360.png" as="image" imagesrcset="img/logo-360.png 360w, img/logo-560.png 560w" imagesizes="184px" fetchpriority="high">
 <link rel="preload" href="img/planta-1600.webp" as="image" media="(min-width: 900px)">
 <link rel="preload" href="img/planta-900.webp" as="image" media="(max-width: 899px)">
 <script>
   (function(){var d=document.documentElement;d.classList.add('js');
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('con-intro');}})();
 </script>
-<link rel="stylesheet" href="css/estilos.css?v=3">
+<style id="css">
+/* Solubles Monte Cristo · paleta "Azul leche" */
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --azul:#0B4EA2; --azul2:#1A6FD1; --celeste:#CFE6FB; --leche:#F4F9FE;
+  --tinta:#0E2A4D; --suave:#4A6380; --linea:#D7E6F5; --rojo:#D9121A; --rojo-osc:#B80F16;
+  --verde:#23853D; --ml:#1250C8;
+  --pad:clamp(20px,4.6vw,64px); --aire:clamp(72px,10vw,140px);
+  --ancho:1240px; --barra:72px; --radio:24px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--tinta);background:var(--leche);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.cursiva{font-family:Pacifico,cursive;font-weight:400;color:var(--rojo);font-size:clamp(20px,2.2vw,28px);line-height:1.3}
+section[id]{scroll-margin-top:calc(var(--barra) + 8px)}
+.contenedor{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 var(--pad)}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;touch-action:manipulation;transition:transform .2s var(--ease),background-color .2s;font-family:inherit;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn--azul{background:var(--azul);color:#fff}
+.btn--rojo{background:var(--rojo);color:#fff}
+@media (hover:hover){.btn--azul:hover{background:#093f84;transform:translateY(-2px)}.btn--rojo:hover{background:var(--rojo-osc);transform:translateY(-2px)}}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--azul2);outline-offset:3px}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 1px 0 var(--linea);padding-top:env(safe-area-inset-top)}
+.barra__in{max-width:1440px;margin:0 auto;height:var(--barra);display:flex;align-items:center;gap:28px;padding:0 var(--pad)}
+.barra__logo img{height:44px;width:auto;mix-blend-mode:multiply}
+.barra__nav{margin-left:auto;display:none;gap:30px}
+.barra__nav a{text-decoration:none;font-weight:800;font-size:15.5px;position:relative;padding:6px 0}
+.barra__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+@media (hover:hover){.barra__nav a:hover::after{transform:scaleX(1)}}
+.barra__cta{display:none}
+.barra__menu{margin-left:auto;width:48px;height:48px;border:0;background:var(--leche);border-radius:14px;display:grid;place-content:center;gap:6px;cursor:pointer}
+.barra__menu span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--tinta);transition:transform .25s var(--ease)}
+.barra__menu[aria-expanded="true"] span:first-child{transform:translateY(4.25px) rotate(45deg)}
+.barra__menu[aria-expanded="true"] span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+.menu{position:fixed;inset:calc(var(--barra) + env(safe-area-inset-top)) 0 0;z-index:39;background:#fff;padding:32px var(--pad) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:28px;animation:menuIn .3s var(--ease)}
+.menu nav{display:flex;flex-direction:column}
+.menu nav a{font-weight:900;font-size:30px;text-decoration:none;color:var(--azul);padding:12px 0;border-bottom:1px solid var(--linea)}
+.menu .btn{align-self:flex-start}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+@media (min-width:1024px){
+  .barra__nav{display:flex}.barra__cta{display:inline-flex}.barra__menu{display:none}
+  .barra__logo img{height:50px}
+  :root{--barra:88px}
+}
+
+/* portada */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:#fff}
+.hero__texto{padding:40px var(--pad) 36px;display:flex;flex-direction:column;gap:16px}
+.hero__titulo{font-size:clamp(40px,10.5vw,76px);color:var(--azul)}
+.linea{display:block;overflow:hidden;padding-bottom:.06em}
+.linea>span{display:block}
+.hero__bajada{font-size:clamp(17px,1.5vw,20px);color:var(--suave);max-width:520px}
+.hero__botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero__datos{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700;font-size:15px;color:var(--suave)}
+.hero__datos li::before{content:"✓";color:var(--verde);margin-right:7px;font-weight:900}
+.hero__foto{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero__foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--azul),var(--azul2))}
+.hero__chip{position:absolute;right:16px;bottom:24px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px 14px;font-weight:800;font-size:13.5px;box-shadow:0 10px 30px rgba(0,30,80,.18)}
+.hero__chip span{width:9px;height:9px;border-radius:50%;background:var(--verde);flex:none}
+@media (min-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100svh - var(--barra)),820px)}
+  .hero__texto{justify-content:center;padding:56px clamp(32px,4vw,72px) 56px max(var(--pad),calc((100% - 1440px)/2 + var(--pad)));gap:20px}
+  .hero__foto{aspect-ratio:auto;min-height:100%}
+  .hero__foto::before{content:"";position:absolute;inset:0 auto 0 0;width:22%;z-index:1;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}
+  .hero__chip{right:32px;bottom:36px;font-size:14.5px;padding:12px 16px;z-index:2}
+}
+
+/* títulos de sección */
+.seccion{padding:var(--aire) 0 0}
+.titulo{margin-bottom:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:6px}
+.titulo h2{font-size:clamp(34px,5vw,56px);color:var(--azul)}
+.titulo--centro{align-items:center;text-align:center}
+
+/* marcas */
+.marcas__grilla{display:grid;gap:20px}
+.marca{position:relative;border-radius:var(--radio);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);min-height:360px;box-shadow:0 18px 40px rgba(0,30,80,.08)}
+.marca::before{content:"";position:absolute;left:0;right:0;top:0;height:8px}
+.marca--mc{background:#fff}.marca--mc::before{background:var(--azul2)}
+.marca--ml{background:linear-gradient(140deg,#1a5fd6,var(--ml) 60%,#0d3e9e);color:#fff}.marca--ml::before{background:var(--rojo)}
+.marca__texto{padding:36px 28px 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.marca h3{font-size:clamp(28px,3vw,36px)}
+.marca--mc h3{color:var(--azul)}
+.marca p{color:var(--suave);max-width:330px}
+.marca--ml p{color:#e3eeff}
+.marca__packs{display:flex;justify-content:flex-end;align-items:flex-end;padding:8px 20px 0;margin-top:auto}
+.marca__packs img{height:220px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,30,80,.22));transition:transform .5s var(--ease)}
+.marca.visto .marca__packs{animation:flotar 6s ease-in-out infinite}
+.marca--ml.visto .marca__packs{animation-delay:-3s}
+.marca--mc .marca__packs img+img{height:160px;margin-left:-30px}
+@media (hover:hover){.marca:hover .marca__packs img{transform:translateY(-8px) rotate(-2deg)}}
+@media (min-width:768px){
+  .marcas__grilla{grid-template-columns:1fr 1fr}
+  .marca{min-height:420px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .marca__texto{padding:44px 0 44px 36px}
+  .marca__packs{padding:44px 20px 0 0;margin-top:0;align-self:end}
+  .marca__packs img{height:240px}
+  .marca--mc .marca__packs img{height:220px}
+  .marca--mc .marca__packs img+img{height:140px;margin-left:-40px}
+}
+@media (min-width:768px) and (max-width:1023px){.marca{grid-template-columns:minmax(0,1fr)}.marca__texto{padding:40px 28px 0}.marca__packs{padding:10px 20px 0}}
+
+/* productos: banda celeste con paquetes que flotan */
+.productos{position:relative;background:linear-gradient(180deg,#E3F0FC,var(--celeste));margin-top:var(--aire);padding:calc(var(--aire) * .75) 0 calc(var(--aire) * .9)}
+.ola{position:absolute;left:0;width:100%;height:46px;fill:#E3F0FC}
+.ola--arriba{top:-45px}
+.ola--abajo{bottom:-45px;fill:var(--celeste)}
+.titulo__ayuda{font-size:15px;font-weight:700;color:var(--suave);margin-top:4px}
+.flotan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.5vw,22px);margin:0 auto clamp(28px,4vw,44px);padding:24px 0 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.flotan::-webkit-scrollbar{display:none}
+.flota{flex:none;position:relative;border:0;background:none;padding:0 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;scroll-snap-align:center;animation:flota 4.5s ease-in-out var(--d) infinite;touch-action:manipulation}
+.flota img{height:clamp(130px,15vw,200px);width:auto;transform:rotate(var(--r));filter:drop-shadow(0 18px 18px rgba(0,30,80,.24));transition:transform .4s cubic-bezier(.3,1.4,.55,1),filter .3s}
+.flota--grande img{height:clamp(155px,18vw,240px)}
+.flota__tag{position:relative;z-index:1;margin-top:-12px;transform:rotate(calc(var(--r) * -.5));background:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:13px;line-height:1.2;white-space:nowrap;color:var(--azul);box-shadow:0 8px 18px rgba(0,30,80,.15);display:flex;flex-direction:column;align-items:center}
+.flota__tag small{font-weight:700;font-size:12px;color:var(--suave)}
+.flota__tag--rojo{color:var(--rojo)}
+.flota.activa{animation-play-state:paused}
+.flota.activa img{transform:rotate(0deg) translateY(-14px) scale(1.06);filter:drop-shadow(0 26px 22px rgba(0,30,80,.32))}
+.flota.activa .flota__tag{background:var(--azul);color:#fff}
+.flota.activa .flota__tag small{color:var(--celeste)}
+@media (hover:hover){.flota:hover img{transform:rotate(0deg) translateY(-10px) scale(1.04)}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (max-width:767px){.flotan{justify-content:flex-start;padding-left:calc(var(--pad) - 4px);padding-right:var(--pad);margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1)}}
+
+/* productos */
+.ficha{background:#fff;border-radius:var(--radio);padding:20px;box-shadow:0 18px 40px rgba(0,30,80,.08)}
+.ficha__tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ficha__tabs button{flex:none;min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--linea);background:var(--leche);font:800 15px Nunito,sans-serif;color:var(--tinta);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.ficha__tabs button[aria-selected="true"]{background:var(--azul);border-color:var(--azul);color:#fff}
+.ficha__cuerpo{display:grid;gap:20px;margin-top:20px}
+.ficha__foto{position:relative;display:grid;place-items:center;height:300px}
+.ficha__circulo{position:absolute;width:250px;height:250px;border-radius:50%;background:var(--celeste);transition:background-color .4s}
+.ficha__foto img{position:relative;height:270px;width:auto;filter:drop-shadow(0 18px 22px rgba(0,30,80,.22))}
+.ficha__foto img.entra{animation:packIn .55s var(--ease)}
+@keyframes packIn{from{opacity:0;transform:translateY(16px) scale(.94) rotate(-3deg)}}
+.ficha__info{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.ficha__info.entra>*{animation:infoIn .45s var(--ease) both}
+.ficha__info.entra>*:nth-child(2){animation-delay:.04s}.ficha__info.entra>*:nth-child(3){animation-delay:.08s}.ficha__info.entra>*:nth-child(4){animation-delay:.12s}.ficha__info.entra>*:nth-child(5){animation-delay:.16s}
+@keyframes infoIn{from{opacity:0;transform:translateY(10px)}}
+.ficha__marca{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.ficha__nombre{font-size:clamp(30px,3.6vw,46px);color:var(--azul)}
+.ficha__desc{color:var(--suave);max-width:520px}
+.ficha__pres{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.ficha__chips{display:flex;flex-wrap:wrap;gap:8px}
+.ficha__chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;font:800 15px Nunito,sans-serif;color:var(--tinta);cursor:pointer}
+.ficha__chips button[aria-pressed="true"]{background:var(--azul2);border-color:var(--azul2);color:#fff}
+.ficha__datos{display:flex;flex-wrap:wrap;gap:12px}
+.dato{background:var(--leche);border:1px solid var(--linea);border-radius:16px;padding:12px 18px;min-width:110px}
+.dato strong{display:block;font-size:26px;font-weight:900;color:var(--azul);line-height:1.1}
+.dato span{font-size:13.5px;color:var(--suave)}
+.aviso-legal{margin-top:14px;font-size:13.5px;color:var(--suave);text-align:center}
+@media (min-width:768px){
+  .ficha{padding:28px 36px 40px}
+  .ficha__cuerpo{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:40px;margin-top:28px}
+  .ficha__foto{height:420px}
+  .ficha__circulo{width:340px;height:340px}
+  .ficha__foto img{height:380px}
+}
+
+/* proceso */
+.pasos{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.paso{position:relative;background:#fff;border-radius:20px;padding:26px 24px;box-shadow:0 10px 30px rgba(0,30,80,.06);display:flex;flex-direction:column;gap:10px}
+.paso__num{position:absolute;right:22px;top:14px;font-weight:900;font-size:44px;line-height:1;color:var(--celeste)}
+.paso__icono{width:52px;height:52px;border-radius:15px;background:var(--azul);display:grid;place-items:center;position:relative;z-index:1}
+.js .pasos.visto .paso__icono{animation:pop .6s cubic-bezier(.3,1.5,.55,1) both;animation-delay:calc(var(--i)*110ms + .2s)}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg)}100%{transform:none}}
+.paso:nth-child(2) .paso__icono{background:var(--azul2)}.paso:nth-child(3) .paso__icono{background:var(--verde)}.paso:nth-child(4) .paso__icono{background:var(--rojo)}
+.paso__icono svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.paso h3{font-size:22px;color:var(--azul)}
+.paso p{color:var(--suave);font-size:16px}
+@media (min-width:640px){.pasos{grid-template-columns:1fr 1fr}}
+@media (min-width:1024px){
+  .pasos{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .paso{padding:30px 26px 34px;min-height:290px}
+  .pasos{position:relative}
+  .pasos::before{content:"";position:absolute;left:12%;right:12%;top:56px;border-top:3px dashed var(--celeste);z-index:0}
+  .js .pasos::before{transform:scaleX(0);transform-origin:left;transition:transform 1.4s var(--ease) .2s}
+  .js .pasos.visto::before{transform:scaleX(1)}
+  .paso{background:#fff}
+}
+
+/* contacto */
+.contacto__caja{background:#fff;border-radius:var(--radio);padding:32px 22px;display:grid;gap:28px;box-shadow:0 18px 40px rgba(0,30,80,.08)}
+.contacto__datos{display:flex;flex-direction:column;gap:10px}
+.contacto__datos h2{font-size:clamp(34px,5vw,52px);color:var(--azul)}
+.contacto__datos>p{color:var(--suave)}
+.contacto__datos ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:14px}
+.contacto__datos li{display:grid;gap:2px;overflow-wrap:anywhere}
+.contacto__datos li span{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.contacto__datos li a{font-weight:800;text-decoration:none;color:var(--azul)}
+.form{display:grid;gap:16px;align-content:start;background:var(--leche);border-radius:20px;padding:22px}
+.form__fila{display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:800;font-size:14.5px}
+.form input,.form textarea{font:400 16px Nunito,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:13px 14px;width:100%;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--azul2);box-shadow:0 0 0 3px rgba(26,111,209,.18)}
+.form .btn{justify-self:start}
+.form__nota{font-size:14.5px;color:var(--suave);min-height:1.4em}
+@media (min-width:768px){.form__fila{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.contacto__caja{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:48px;gap:48px;align-items:start}.form{padding:28px}}
+
+/* pie */
+.pie{margin-top:var(--aire)}
+.pie__probaste{position:relative;background:linear-gradient(180deg,var(--leche),var(--celeste));overflow:hidden}
+.pie__probaste-in{max-width:var(--ancho);margin:0 auto;padding:56px var(--pad) 0;display:grid;gap:18px}
+.pie__texto{display:flex;flex-direction:column;gap:12px;align-items:flex-start;position:relative;z-index:2}
+.pie__frase{font-weight:900;font-size:clamp(30px,4vw,48px);line-height:1.05;color:var(--azul);max-width:480px}
+.pie__packs{display:flex;justify-content:center;align-items:flex-end;margin:0 -10px -30px;position:relative;z-index:1}
+.pie__packs img{height:clamp(110px,24vw,230px);width:auto;margin:0 -6px;transform:translateY(var(--y)) rotate(var(--r));filter:drop-shadow(0 14px 18px rgba(0,30,80,.2));transition:transform .5s var(--ease)}
+.pie__packs img:nth-child(1),.pie__packs img:nth-child(5){height:clamp(80px,17vw,160px)}
+@media (hover:hover){.pie__packs img:hover{transform:translateY(calc(var(--y) - 14px)) rotate(0deg)}}
+.pie__ola{position:absolute;left:0;bottom:-1px;width:100%;height:46px;fill:var(--azul);z-index:3}
+@media (min-width:900px){
+  .pie__probaste-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;padding-top:40px;min-height:330px}
+  .pie__texto{padding-bottom:70px}
+  .pie__packs{justify-content:flex-end;margin:0 0 -40px;align-self:end}
+}
+.pie__info{background:var(--azul);color:#fff;padding:36px var(--pad) calc(28px + env(safe-area-inset-bottom))}
+.pie__grilla{max-width:calc(var(--ancho) - 2*var(--pad));margin:0 auto;display:grid;gap:28px}
+.pie__logo{display:inline-flex;background:#fff;border-radius:14px;padding:8px 14px}
+.pie__logo img{height:40px;width:auto}
+.pie__marca p{margin-top:12px;color:#dce9fb;font-size:15px}
+.pie__info h3{font-size:16px;font-weight:900;margin-bottom:10px}
+.pie__info ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:#dce9fb}
+.pie__info li{overflow-wrap:anywhere}
+.pie__info a{text-decoration:none}
+@media (hover:hover){.pie__info a:hover{text-decoration:underline}}
+.pie__base{max-width:calc(var(--ancho) - 2*var(--pad));margin:32px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13.5px;color:#dce9fb}
+.pie__base a{text-decoration:underline}
+@media (min-width:768px){.pie__grilla{grid-template-columns:1.3fr 1fr 1fr 1.4fr}}
+
+/* intro: caen los paquetes y sube la leche */
+.intro{display:none}
+.con-intro .intro{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:#fff;align-items:center;justify-content:center;gap:18px;overflow:hidden;animation:introSeguro 0s 5s forwards}
+.intro__escena{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;height:min(34vh,230px,42vw)}
+.intro__pack{height:100%;width:auto;filter:drop-shadow(0 16px 18px rgba(0,30,80,.25));opacity:0;transform:translateY(-70vh) rotate(var(--r));animation:caer .75s cubic-bezier(.3,1.35,.55,1) forwards}
+.intro__pack--1{--r:-10deg;height:68%;margin-right:-14px;animation-delay:.05s}
+.intro__pack--2{--r:-3deg;animation-delay:.22s;z-index:1}
+.intro__pack--3{--r:6deg;height:92%;margin-left:-18px;animation-delay:.38s}
+.intro__piso{position:absolute;left:50%;bottom:-10px;width:120%;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(11,78,162,.22),rgba(11,78,162,0))}
+@keyframes caer{0%{opacity:1;transform:translateY(-70vh) rotate(calc(var(--r) * -2))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+.intro__marca{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:marcaIn .5s var(--ease) .75s forwards}
+.intro__marca img{width:min(62vw,260px);height:auto;mix-blend-mode:multiply}
+.intro__frase{font-family:Pacifico,cursive;color:var(--rojo);font-size:21px}
+.intro__leche{position:absolute;left:0;right:0;bottom:0;height:100%;background:var(--celeste);transform:translateY(100%);animation:leche 1.1s var(--ease) .5s forwards;z-index:1}
+.intro__leche svg{position:absolute;left:0;top:-38px;width:200%;height:40px;fill:var(--celeste);animation:ola 1.4s linear infinite}
+@keyframes leche{to{transform:translateY(55%)}}
+@keyframes ola{to{transform:translateX(-50%)}}
+@keyframes marcaIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes introFuera{to{transform:translateY(-100%);visibility:hidden}}
+@keyframes introSeguro{to{visibility:hidden;opacity:0}}
+.con-intro body{overflow:hidden}
+.listo body{overflow:visible}
+
+/* entrada de la portada */
+.js .hero .linea>span{transform:translateY(105%)}
+.js .hero .aparece{clip-path:inset(0 0 100% 0);transform:translateY(14px)}
+.js .hero__foto img{clip-path:inset(0 0 0 100%);transform:scale(1.08)}
+.js .hero__chip{opacity:0;transform:translateY(10px)}
+.arranca .hero .linea>span{transform:none;transition:transform .8s var(--ease)}
+.arranca .hero h1 .linea:nth-child(2)>span{transition-delay:.08s}
+.arranca .hero .aparece{clip-path:inset(-20px -20px -20px -20px);transform:none;transition:clip-path .6s var(--ease) calc(var(--d)*80ms),transform .6s var(--ease) calc(var(--d)*80ms)}
+.arranca .hero__foto img{clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path 1.1s var(--ease) .1s,transform 2.2s var(--ease) .1s}
+.arranca .hero__chip{opacity:1;transform:none;transition:opacity .5s .9s,transform .5s var(--ease) .9s}
+
+/* entradas al scrollear */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.visto{opacity:1;transform:none}
+.js .pasos.rv{opacity:1;transform:none}
+.js .pasos .paso{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease) calc(var(--i)*110ms),transform .6s var(--ease) calc(var(--i)*110ms)}
+.js .pasos.visto .paso{opacity:1;transform:none}
+.js .marcas__grilla .marca.rv:nth-child(2){transition-delay:.12s}
+
+@media (prefers-reduced-motion:reduce){
+  .js .hp{opacity:1!important;translate:none!important;scale:1!important}
+  .js .pasos::before{transform:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .pasos .paso,.js .hero .aparece,.js .hero__chip{opacity:1!important;transform:none!important;clip-path:none!important}
+  .js .hero .linea>span{transform:none!important}
+  .js .hero__foto img{clip-path:none!important;transform:none!important}
+}
+
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -62,13 +360,13 @@
 
 <div class="intro" aria-hidden="true">
   <div class="intro__escena">
-    <img class="intro__pack intro__pack--1" src="img/descremada-sobre-sm.webp" alt="" width="326" height="480">
-    <img class="intro__pack intro__pack--2" src="img/entera-800-sm.webp" alt="" width="377" height="480">
-    <img class="intro__pack intro__pack--3" src="img/montelacteos-800-sm.webp" alt="" width="362" height="480">
+    <img class="intro__pack intro__pack--1" src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="" width="326" height="480">
+    <img class="intro__pack intro__pack--2" src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480">
+    <img class="intro__pack intro__pack--3" src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="" width="362" height="480">
     <span class="intro__piso"></span>
   </div>
   <div class="intro__marca">
-    <img src="img/logo.webp?v=2" alt="" width="440" height="120">
+    <img src="img/logo-360.png" srcset="img/logo-360.png 360w, img/logo-560.png 560w" sizes="260px" alt="" width="360" height="98">
     <span class="intro__frase">Leche que rinde en serio</span>
   </div>
   <div class="intro__leche"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q 180 0 360 30 T 720 30 T 1080 30 T 1440 30 V60 H0 Z"/></svg></div>
@@ -76,7 +374,7 @@
 
 <header class="barra">
   <div class="barra__in">
-    <a class="barra__logo" href="#inicio" aria-label="Solubles Monte Cristo, inicio"><img src="img/logo.webp?v=2" alt="Solubles Monte Cristo S.R.L." width="440" height="120"></a>
+    <a class="barra__logo" href="#inicio" aria-label="Solubles Monte Cristo, inicio"><img src="img/logo-360.png" srcset="img/logo-360.png 360w, img/logo-560.png 560w" sizes="184px" alt="Solubles Monte Cristo S.R.L." width="360" height="98" fetchpriority="high"></a>
     <nav class="barra__nav" aria-label="Secciones">
       <a href="#marcas">Marcas</a>
       <a href="#productos">Productos</a>
@@ -139,8 +437,8 @@
           <a class="btn btn--azul" href="#productos" data-tab="entera">Ver sus productos</a>
         </div>
         <div class="marca__packs">
-          <img src="img/entera-800-sm.webp" alt="Leche en polvo entera Lácteos Monte Cristo 800 g" width="377" height="480" loading="lazy" decoding="async">
-          <img src="img/descremada-sobre-sm.webp" alt="Leche descremada instantánea en sobre" width="326" height="480" loading="lazy" decoding="async">
+          <img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="Leche en polvo entera Lácteos Monte Cristo 800 g" width="377" height="480" loading="lazy" decoding="async">
+          <img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="Leche descremada instantánea en sobre" width="326" height="480" loading="lazy" decoding="async">
         </div>
       </article>
       <article class="marca marca--ml rv">
@@ -150,7 +448,7 @@
           <a class="btn btn--rojo" href="#productos" data-tab="monte">Conocela</a>
         </div>
         <div class="marca__packs">
-          <img src="img/montelacteos-800-sm.webp" alt="Monte Lácteos bebida láctea fortificada 800 g" width="362" height="480" loading="lazy" decoding="async">
+          <img src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="Monte Lácteos bebida láctea fortificada 800 g" width="362" height="480" loading="lazy" decoding="async">
         </div>
       </article>
     </div>
@@ -167,11 +465,11 @@
       <p class="titulo__ayuda">Tocá un paquete para ver su ficha</p>
     </header>
     <div class="flotan rv" role="group" aria-label="Elegí un producto">
-      <button class="flota" type="button" data-p="descremada" aria-label="Descremada en sobre de 5 g" data-pres="sobre" style="--d:.2s;--r:-8deg"><img src="img/descremada-sobre-sm.webp" alt="" width="326" height="480" loading="lazy"><span class="flota__tag">Descremada · sobre<small>5 g</small></span></button>
-      <button class="flota" type="button" data-p="entera" aria-label="Entera 400 g" data-pres="400" style="--d:.9s;--r:-3deg"><img src="img/entera-400-sm.webp" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 400 g<small>rinde 3 L</small></span></button>
-      <button class="flota flota--grande" type="button" aria-label="Monte Lácteos 800 g" data-p="monte" data-pres="800" style="--d:0s;--r:4deg"><img src="img/montelacteos-800-sm.webp" alt="" width="362" height="480" loading="lazy"><span class="flota__tag flota__tag--rojo">Monte Lácteos · 800 g<small>vitaminas A D C E</small></span></button>
-      <button class="flota flota--grande" type="button" aria-label="Entera 800 g" data-p="entera" data-pres="800" style="--d:1.4s;--r:6deg"><img src="img/entera-800-sm.webp" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 800 g<small>rinde 6 L</small></span></button>
-      <button class="flota" type="button" data-p="descremada" aria-label="Descremada, caja de 30 sobres" data-pres="caja" style="--d:.6s;--r:-6deg"><img src="img/descremada-caja-sm.webp" alt="" width="400" height="462" loading="lazy"><span class="flota__tag">Descremada · caja<small>30 sobres</small></span></button>
+      <button class="flota" type="button" data-p="descremada" aria-label="Descremada en sobre de 5 g" data-pres="sobre" style="--d:.2s;--r:-8deg"><img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="" width="326" height="480" loading="lazy"><span class="flota__tag">Descremada · sobre<small>5 g</small></span></button>
+      <button class="flota" type="button" data-p="entera" aria-label="Entera 400 g" data-pres="400" style="--d:.9s;--r:-3deg"><img src="img/entera-400-sm.webp" srcset="img/entera-400-xs.webp 189w, img/entera-400-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 400 g<small>rinde 3 L</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Monte Lácteos 800 g" data-p="monte" data-pres="800" style="--d:0s;--r:4deg"><img src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="" width="362" height="480" loading="lazy"><span class="flota__tag flota__tag--rojo">Monte Lácteos · 800 g<small>vitaminas A D C E</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Entera 800 g" data-p="entera" data-pres="800" style="--d:1.4s;--r:6deg"><img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 800 g<small>rinde 6 L</small></span></button>
+      <button class="flota" type="button" data-p="descremada" aria-label="Descremada, caja de 30 sobres" data-pres="caja" style="--d:.6s;--r:-6deg"><img src="img/descremada-caja-sm.webp" srcset="img/descremada-caja-xs.webp 208w, img/descremada-caja-sm.webp 416w" sizes="(min-width: 900px) 200px, 150px" alt="" width="416" height="480" loading="lazy"><span class="flota__tag">Descremada · caja<small>30 sobres</small></span></button>
     </div>
     <div class="ficha rv">
       <div class="ficha__tabs" role="tablist" aria-label="Productos">
@@ -182,7 +480,7 @@
       <div class="ficha__cuerpo" id="ficha-panel" role="tabpanel" aria-labelledby="tab-entera">
         <div class="ficha__foto">
           <span class="ficha__circulo"></span>
-          <img id="ficha-img" src="img/entera-800.webp" alt="Leche en polvo entera Lácteos Monte Cristo 800 g" width="707" height="900" loading="lazy" decoding="async">
+          <img id="ficha-img" src="img/entera-800-md.webp" srcset="img/entera-800-sm.webp 377w, img/entera-800-md.webp 503w, img/entera-800.webp 707w" sizes="(min-width: 768px) 300px, 215px" alt="Leche en polvo entera Lácteos Monte Cristo 800 g" width="707" height="900" loading="lazy" decoding="async">
         </div>
         <div class="ficha__info">
           <p class="ficha__marca" id="ficha-marca">Lácteos Monte Cristo</p>
@@ -276,11 +574,11 @@
         <a class="btn btn--azul" href="#productos">Ver productos</a>
       </div>
       <div class="pie__packs" aria-hidden="true">
-        <img src="img/descremada-sobre-sm.webp" alt="" width="326" height="480" loading="lazy" style="--r:-10deg;--y:22px">
-        <img src="img/entera-400-sm.webp" alt="" width="377" height="480" loading="lazy" style="--r:-4deg;--y:0px">
-        <img src="img/montelacteos-800-sm.webp" alt="" width="362" height="480" loading="lazy" style="--r:5deg;--y:0px">
-        <img src="img/entera-800-sm.webp" alt="" width="377" height="480" loading="lazy" style="--r:9deg;--y:14px">
-        <img src="img/descremada-caja-sm.webp" alt="" width="400" height="462" loading="lazy" style="--r:-6deg;--y:30px">
+        <img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="" width="326" height="480" loading="lazy" style="--r:-10deg;--y:22px">
+        <img src="img/entera-400-sm.webp" srcset="img/entera-400-xs.webp 189w, img/entera-400-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy" style="--r:-4deg;--y:0px">
+        <img src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="" width="362" height="480" loading="lazy" style="--r:5deg;--y:0px">
+        <img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy" style="--r:9deg;--y:14px">
+        <img src="img/descremada-caja-sm.webp" srcset="img/descremada-caja-xs.webp 208w, img/descremada-caja-sm.webp 416w" sizes="(min-width: 900px) 200px, 150px" alt="" width="416" height="480" loading="lazy" style="--r:-6deg;--y:30px">
       </div>
     </div>
     <svg class="pie__ola" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 V30 Q 360 -10 720 30 T 1440 30 V60 Z"/></svg>
@@ -288,7 +586,7 @@
   <div class="pie__info">
     <div class="pie__grilla">
       <div class="pie__marca">
-        <span class="pie__logo"><img src="img/logo.webp?v=2" alt="Solubles Monte Cristo" width="440" height="120" loading="lazy"></span>
+        <span class="pie__logo"><img src="img/logo-360.png" alt="Solubles Monte Cristo" width="360" height="98" loading="lazy" decoding="async"></span>
         <p>Leche en polvo hecha en Monte Cristo, Córdoba.</p>
       </div>
       <div>
@@ -311,6 +609,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

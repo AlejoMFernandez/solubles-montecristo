@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   var html = document.documentElement;
+  var scriptEl = document.querySelector('script[src*="main.js"]');
+  var BASE = scriptEl ? scriptEl.src.replace(/js\/main\.js.*$/, '') : '';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -71,8 +73,8 @@
       desc: 'Fortificada con vitaminas A y D. [Descripción que pasa Paula]',
       circulo: '#CFE6FB',
       pres: [
-        { id: '400', label: '400 g', img: 'img/entera-400.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 400 g', datos: [['3 L', 'rinde el paquete'], ['A + D', 'vitaminas']] },
-        { id: '800', label: '800 g', img: 'img/entera-800.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 800 g', datos: [['6 L', 'rinde el paquete'], ['A + D', 'vitaminas']] }
+        { id: '400', label: '400 g', img: BASE + 'img/entera-400.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 400 g', datos: [['3 L', 'rinde el paquete'], ['A + D', 'vitaminas']] },
+        { id: '800', label: '800 g', img: BASE + 'img/entera-800.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 800 g', datos: [['6 L', 'rinde el paquete'], ['A + D', 'vitaminas']] }
       ],
       inicial: '800'
     },
@@ -82,8 +84,8 @@
       desc: 'Instantánea, en sobre individual o caja de 30. [Descripción que pasa Paula]',
       circulo: '#D8EFDF',
       pres: [
-        { id: 'sobre', label: 'Sobre 5 g', img: 'img/descremada-sobre.webp', alt: 'Leche en polvo descremada instantánea, sobre de 5 g', datos: [['5 g', 'por sobre'], ['Instantánea', 'se disuelve rápido']] },
-        { id: 'caja', label: 'Caja de 30', img: 'img/descremada-caja.webp', alt: 'Caja de 30 sobres de leche descremada instantánea', datos: [['30', 'sobres de 5 g'], ['150 g', 'por caja']] }
+        { id: 'sobre', label: 'Sobre 5 g', img: BASE + 'img/descremada-sobre.webp', alt: 'Leche en polvo descremada instantánea, sobre de 5 g', datos: [['5 g', 'por sobre'], ['Instantánea', 'se disuelve rápido']] },
+        { id: 'caja', label: 'Caja de 30', img: BASE + 'img/descremada-caja.webp', alt: 'Caja de 30 sobres de leche descremada instantánea', datos: [['30', 'sobres de 5 g'], ['150 g', 'por caja']] }
       ],
       inicial: 'caja'
     },
@@ -93,12 +95,17 @@
       desc: 'Polvo para preparar bebida láctea, fortificado con vitaminas A, D, C y E. No es sustituto de la leche. [Descripción que pasa Paula]',
       circulo: '#FBD9DA',
       pres: [
-        { id: '800', label: '800 g', img: 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['6 L', 'rinde el paquete'], ['A·D·C·E', 'vitaminas']] }
+        { id: '800', label: '800 g', img: BASE + 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['6 L', 'rinde el paquete'], ['A·D·C·E', 'vitaminas']] }
       ],
       inicial: '800'
     }
   };
 
+  var ANCHOS = {
+    'entera-400': [377, 503, 707], 'entera-800': [377, 503, 707],
+    'descremada-sobre': [326, 434, 611], 'descremada-caja': [416, 555, 780],
+    'montelacteos-800': [362, 482, 678]
+  };
   var tabs = $$('.ficha__tabs [role="tab"]');
   var panel = $('#ficha-panel');
   var img = $('#ficha-img');
@@ -112,7 +119,10 @@
   function mostrarPres(prod, presId, animar) {
     var p = PRODUCTOS[prod];
     var pr = p.pres.filter(function (x) { return x.id === presId; })[0] || p.pres[0];
-    img.src = pr.img; img.alt = pr.alt;
+    var base = pr.img.replace('.webp', '');
+    var w = ANCHOS[base.split('/').pop()];
+    img.srcset = base + '-sm.webp ' + w[0] + 'w, ' + base + '-md.webp ' + w[1] + 'w, ' + pr.img + ' ' + w[2] + 'w';
+    img.src = base + '-md.webp'; img.alt = pr.alt;
     if (animar) reanimar(img);
     $('#ficha-datos').innerHTML = pr.datos.map(function (d) {
       return '<div class="dato"><strong>' + d[0] + '</strong><span>' + d[1] + '</span></div>';
@@ -151,7 +161,8 @@
     var precargado = false;
     function precargar() {
       if (precargado) return; precargado = true;
-      Object.keys(PRODUCTOS).forEach(function (k) { PRODUCTOS[k].pres.forEach(function (x) { var i = new Image(); i.src = x.img; }); });
+      var grande = window.matchMedia('(min-width: 768px)').matches && (window.devicePixelRatio || 1) > 1.5;
+      Object.keys(PRODUCTOS).forEach(function (k) { PRODUCTOS[k].pres.forEach(function (x) { var i = new Image(); i.src = grande ? x.img : x.img.replace('.webp', '-md.webp'); }); });
     }
     if ('IntersectionObserver' in window) {
       var iop = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { precargar(); iop.disconnect(); } }, { rootMargin: '600px' });
