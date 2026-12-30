@@ -82,7 +82,7 @@
       marca: 'Lácteos Monte Cristo',
       nombre: 'Leche en polvo descremada instantánea',
       desc: 'Instantánea, en sobre individual o caja de 30. [Descripción que pasa Paula]',
-      circulo: '#D8EFDF',
+      circulo: '#E3EDFA',
       pres: [
         { id: 'sobre', label: 'Sobre 5 g', img: BASE + 'img/descremada-sobre.webp', alt: 'Leche en polvo descremada instantánea, sobre de 5 g', datos: [['5 g', 'por sobre'], ['Instantánea', 'se disuelve rápido']] },
         { id: 'caja', label: 'Caja de 30', img: BASE + 'img/descremada-caja.webp', alt: 'Caja de 30 sobres de leche descremada instantánea', datos: [['30', 'sobres de 5 g'], ['150 g', 'por caja']] }
@@ -93,7 +93,7 @@
       marca: 'Monte Lácteos',
       nombre: 'Bebida láctea fortificada',
       desc: 'Polvo para preparar bebida láctea, fortificado con vitaminas A, D, C y E. No es sustituto de la leche. [Descripción que pasa Paula]',
-      circulo: '#FBD9DA',
+      circulo: '#D6F1E3',
       pres: [
         { id: '800', label: '800 g', img: BASE + 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['6 L', 'rinde el paquete'], ['A·D·C·E', 'vitaminas']] }
       ],
