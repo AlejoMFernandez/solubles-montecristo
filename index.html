@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Solubles Monte Cristo · Leche en polvo de Córdoba</title>
-<meta name="description" content="Leche en polvo entera y descremada Lácteos Monte Cristo y bebida láctea fortificada Monte Lácteos. Hechas en nuestra planta de Monte Cristo, Córdoba.">
+<meta name="description" content="Solubles Monte Cristo: industria láctea de Córdoba. Leche en polvo instantánea entera y descremada Lácteos Monte Cristo y bebida láctea fortificada Monte Lácteos.">
 <link rel="canonical" href="https://solublesmontecristo.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Solubles Monte Cristo">
@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://solublesmontecristo.com.ar/">
 <meta property="og:title" content="Solubles Monte Cristo · Leche en polvo de Córdoba">
 <meta property="og:description" content="Lácteos Monte Cristo y Monte Lácteos, hechos en nuestra planta de Monte Cristo, Córdoba.">
-<meta property="og:image" content="https://solublesmontecristo.com.ar/img/og.jpg?v=2">
+<meta property="og:image" content="https://solublesmontecristo.com.ar/img/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Solubles Monte Cristo: leche en polvo que rinde en serio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://solublesmontecristo.com.ar/img/og.jpg?v=2">
+<meta name="twitter:image" content="https://solublesmontecristo.com.ar/img/og.jpg?v=3">
 <meta name="theme-color" content="#0B4EA2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -40,8 +40,8 @@
 
 :root{
   --azul:#0B4EA2; --azul2:#1A6FD1; --celeste:#CFE6FB; --leche:#F4F9FE;
-  --tinta:#0E2A4D; --suave:#4A6380; --linea:#D7E6F5; --rojo:#1B7F55; --rojo-osc:#146A46; --verde-logo:#6CC896;
-  --verde:#1B7F55; --ml:#1250C8;
+  --tinta:#0E2A4D; --suave:#4A6380; --linea:#D7E6F5; --rojo:#008256; --rojo-osc:#006B47; --verde-logo:#6CC896;
+  --verde:#008256; --ml:#1250C8;
   --pad:clamp(20px,4.6vw,64px); --aire:clamp(72px,10vw,140px);
   --ancho:1240px; --barra:72px; --radio:24px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -94,7 +94,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 /* portada */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);background:#fff}
 .hero__texto{padding:40px var(--pad) 36px;display:flex;flex-direction:column;gap:16px}
-.hero__titulo{font-size:clamp(40px,10.5vw,76px);color:var(--azul)}
+.hero__titulo{font-size:clamp(36px,9.2vw,58px);color:var(--azul)}
 .linea{display:block;overflow:hidden;padding-bottom:.06em}
 .linea>span{display:block}
 .hero__bajada{font-size:clamp(17px,1.5vw,20px);color:var(--suave);max-width:520px}
@@ -136,6 +136,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .marca.visto .marca__packs{animation:flotar 6s ease-in-out infinite}
 .marca--ml.visto .marca__packs{animation-delay:-3s}
 .marca--mc .marca__packs img+img{height:160px;margin-left:-30px}
+.marca__packs--tres{justify-content:center}.marca__packs--tres img:nth-child(1){height:180px}.marca__packs--tres img:nth-child(2){height:140px;margin-left:-34px}.marca__packs--tres img:nth-child(3){height:100px;margin-left:-26px}
 @media (hover:hover){.marca:hover .marca__packs img{transform:translateY(-8px) rotate(-2deg)}}
 @media (min-width:768px){
   .marcas__grilla{grid-template-columns:1fr 1fr}
@@ -145,6 +146,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   .marca__packs img{height:240px}
   .marca--mc .marca__packs img{height:220px}
   .marca--mc .marca__packs img+img{height:140px;margin-left:-40px}
+  .marca__packs--tres{justify-content:flex-end}
+  .marca__packs--tres img:nth-child(1){height:205px}
+  .marca__packs--tres img:nth-child(2){height:160px;margin-left:-40px}
+  .marca__packs--tres img:nth-child(3){height:112px;margin-left:-30px}
 }
 @media (min-width:768px) and (max-width:1023px){.marca{grid-template-columns:minmax(0,1fr)}.marca__texto{padding:40px 28px 0}.marca__packs{padding:10px 20px 0}}
 
@@ -154,11 +159,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .ola--arriba{top:-45px}
 .ola--abajo{bottom:-45px;fill:var(--celeste)}
 .titulo__ayuda{font-size:15px;font-weight:700;color:var(--suave);margin-top:4px}
-.flotan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.5vw,22px);margin:0 auto clamp(28px,4vw,44px);padding:24px 0 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.flotan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,.8vw,12px);margin:0 auto clamp(28px,4vw,44px);padding:24px 0 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 .flotan::-webkit-scrollbar{display:none}
 .flota{flex:none;position:relative;border:0;background:none;padding:0 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;scroll-snap-align:center;animation:flota 4.5s ease-in-out var(--d) infinite;touch-action:manipulation}
-.flota img{height:clamp(130px,15vw,200px);width:auto;transform:rotate(var(--r));filter:drop-shadow(0 18px 18px rgba(0,30,80,.24));transition:transform .4s cubic-bezier(.3,1.4,.55,1),filter .3s}
-.flota--grande img{height:clamp(155px,18vw,240px)}
+.flota img{height:clamp(130px,12vw,175px);width:auto;transform:rotate(var(--r));filter:drop-shadow(0 18px 18px rgba(0,30,80,.24));transition:transform .4s cubic-bezier(.3,1.4,.55,1),filter .3s}
+.flota--grande img{height:clamp(150px,14.5vw,210px)}
 .flota__tag{position:relative;z-index:1;margin-top:-12px;transform:rotate(calc(var(--r) * -.5));background:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:13px;line-height:1.2;white-space:nowrap;color:var(--azul);box-shadow:0 8px 18px rgba(0,30,80,.15);display:flex;flex-direction:column;align-items:center}
 .flota__tag small{font-weight:700;font-size:12px;color:var(--suave)}
 .flota__tag--rojo{color:var(--rojo)}
@@ -349,9 +354,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
     {"@type": "Brand", "name": "Monte Lácteos"}
   ],
   "makesOffer": [
-    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Leche en polvo entera Lácteos Monte Cristo", "brand": "Lácteos Monte Cristo", "description": "Leche en polvo entera fortificada con vitaminas A y D. Presentaciones de 400 g y 800 g."}},
-    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Leche en polvo descremada instantánea Lácteos Monte Cristo", "brand": "Lácteos Monte Cristo", "description": "Leche en polvo descremada instantánea. Sobre de 5 g y caja de 30 sobres."}},
-    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Monte Lácteos bebida láctea fortificada", "brand": "Monte Lácteos", "description": "Polvo para preparar bebida láctea, fortificado con vitaminas A, D, C y E. Paquete de 800 g."}}
+    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Leche en polvo entera Lácteos Monte Cristo", "brand": "Lácteos Monte Cristo", "description": "Leche entera en polvo instantánea. Pouch de 400 g y 800 g en cajas de 10 unidades, y bolsas de 25 kg."}},
+    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Leche en polvo descremada instantánea Lácteos Monte Cristo", "brand": "Lácteos Monte Cristo", "description": "Leche descremada en polvo instantánea. Sticks de 5 g en cajas de 30 y 100 unidades, y bolsas de 25 kg."}},
+    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Monte Lácteos bebida láctea fortificada", "brand": "Monte Lácteos", "description": "Polvo para preparar bebida láctea fortificada con vitaminas A, D, C y E. Paquete de 800 g."}}
   ]
 }
 </script>
@@ -367,7 +372,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   </div>
   <div class="intro__marca">
     <img src="img/logo-360.png" srcset="img/logo-360.png 360w, img/logo-560.png 560w" sizes="260px" alt="" width="360" height="98">
-    <span class="intro__frase">Leche que rinde en serio</span>
+    <span class="intro__frase">Tecnología que nutre</span>
   </div>
   <div class="intro__leche"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q 180 0 360 30 T 720 30 T 1080 30 T 1440 30 V60 H0 Z"/></svg></div>
 </div>
@@ -378,7 +383,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
     <nav class="barra__nav" aria-label="Secciones">
       <a href="#marcas">Marcas</a>
       <a href="#productos">Productos</a>
-      <a href="#proceso">Cómo la hacemos</a>
+      <a href="#empresa">La empresa</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn btn--azul barra__cta" href="#contacto">Escribinos</a>
@@ -390,7 +395,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   <nav aria-label="Menú">
     <a href="#marcas">Marcas</a>
     <a href="#productos">Productos</a>
-    <a href="#proceso">Cómo la hacemos</a>
+    <a href="#empresa">La empresa</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <a class="btn btn--rojo" href="#contacto">Escribinos</a>
@@ -402,8 +407,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 <section class="hero" id="inicio">
   <div class="hero__texto">
     <p class="cursiva hero__kicker"><span class="linea"><span>De Monte Cristo, Córdoba</span></span></p>
-    <h1 class="hero__titulo"><span class="linea"><span>Leche en polvo</span></span> <span class="linea"><span>que rinde en serio.</span></span></h1>
-    <p class="hero__bajada aparece" style="--d:3">[Bajada de la empresa: una o dos líneas que pasa Paula]</p>
+    <h1 class="hero__titulo"><span class="linea"><span>La tecnología nos impulsa.</span></span> <span class="linea"><span>La calidad nos define.</span></span></h1>
+    <p class="hero__bajada aparece" style="--d:3">Industria con experiencia y conocimiento dedicada a las soluciones lácteas.</p>
     <div class="hero__botones aparece" style="--d:4">
       <a class="btn btn--azul" href="#productos">Ver productos</a>
       <a class="btn btn--rojo" href="#marcas">Nuestras marcas</a>
@@ -433,18 +438,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
       <article class="marca marca--mc rv">
         <div class="marca__texto">
           <h3>Lácteos Monte Cristo</h3>
-          <p>Leche en polvo entera y descremada. [Texto de la marca que pasa Paula]</p>
-          <a class="btn btn--azul" href="#productos" data-tab="entera">Ver sus productos</a>
+          <p>Leche en polvo instantánea entera y descremada. Calidad excepcional para consumo hogareño o industrial.</p>
+          <a class="btn btn--azul" href="#productos" data-tab="entera">Ver productos</a>
         </div>
-        <div class="marca__packs">
-          <img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="Leche en polvo entera Lácteos Monte Cristo 800 g" width="377" height="480" loading="lazy" decoding="async">
-          <img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="Leche descremada instantánea en sobre" width="326" height="480" loading="lazy" decoding="async">
+        <div class="marca__packs marca__packs--tres">
+          <img src="img/bolsa-25kg-sm.webp" srcset="img/bolsa-25kg-xs.webp 183w, img/bolsa-25kg-sm.webp 365w" sizes="(min-width: 900px) 200px, 150px" alt="Bolsa de 25 kg de leche en polvo Lácteos Monte Cristo" width="365" height="480" loading="lazy" decoding="async">
+          <img src="img/entera-400-sm.webp" srcset="img/entera-400-xs.webp 189w, img/entera-400-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="Pouch instantánea de 400 g" width="377" height="480" loading="lazy" decoding="async">
+          <img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="Stick de 5 g de leche descremada instantánea" width="326" height="480" loading="lazy" decoding="async">
         </div>
       </article>
       <article class="marca marca--ml rv">
         <div class="marca__texto">
           <h3>Monte Lácteos</h3>
-          <p>Bebida láctea fortificada con vitaminas A, D, C y E. [Texto de la marca que pasa Paula]</p>
+          <p>Polvo para preparar bebida láctea fortificada con vitaminas A, D, C y E. Rica, fácil de preparar y ¡rinde más!</p>
           <a class="btn btn--rojo" href="#productos" data-tab="monte">Conocela</a>
         </div>
         <div class="marca__packs">
@@ -460,16 +466,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   <svg class="ola ola--arriba" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 V30 Q 360 -10 720 30 T 1440 30 V60 Z"/></svg>
   <div class="contenedor">
     <header class="titulo titulo--centro rv">
-      <p class="cursiva">Elegí la tuya</p>
-      <h2>Nuestros productos</h2>
+      <p class="cursiva">Nuestros desarrollos</p>
+      <h2>Portafolio de Productos</h2>
       <p class="titulo__ayuda">Tocá un paquete para ver su ficha</p>
     </header>
     <div class="flotan rv" role="group" aria-label="Elegí un producto">
-      <button class="flota" type="button" data-p="descremada" aria-label="Descremada en sobre de 5 g" data-pres="sobre" style="--d:.2s;--r:-8deg"><img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="" width="326" height="480" loading="lazy"><span class="flota__tag">Descremada · sobre<small>5 g</small></span></button>
-      <button class="flota" type="button" data-p="entera" aria-label="Entera 400 g" data-pres="400" style="--d:.9s;--r:-3deg"><img src="img/entera-400-sm.webp" srcset="img/entera-400-xs.webp 189w, img/entera-400-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 400 g<small>rinde 3 L</small></span></button>
-      <button class="flota flota--grande" type="button" aria-label="Monte Lácteos 800 g" data-p="monte" data-pres="800" style="--d:0s;--r:4deg"><img src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="" width="362" height="480" loading="lazy"><span class="flota__tag flota__tag--rojo">Monte Lácteos · 800 g<small>vitaminas A D C E</small></span></button>
-      <button class="flota flota--grande" type="button" aria-label="Entera 800 g" data-p="entera" data-pres="800" style="--d:1.4s;--r:6deg"><img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 800 g<small>rinde 6 L</small></span></button>
-      <button class="flota" type="button" data-p="descremada" aria-label="Descremada, caja de 30 sobres" data-pres="caja" style="--d:.6s;--r:-6deg"><img src="img/descremada-caja-sm.webp" srcset="img/descremada-caja-xs.webp 208w, img/descremada-caja-sm.webp 416w" sizes="(min-width: 900px) 200px, 150px" alt="" width="416" height="480" loading="lazy"><span class="flota__tag">Descremada · caja<small>30 sobres</small></span></button>
+      <button class="flota" type="button" aria-label="Descremada, stick de 5 g" data-p="descremada" data-pres="stick" style="--d:.2s;--r:-8deg"><img src="img/descremada-sobre-sm.webp" srcset="img/descremada-sobre-xs.webp 163w, img/descremada-sobre-sm.webp 326w" sizes="(min-width: 900px) 200px, 150px" alt="" width="326" height="480" loading="lazy"><span class="flota__tag">Descremada · stick<small>5 g</small></span></button>
+      <button class="flota" type="button" aria-label="Entera, pouch de 400 g" data-p="entera" data-pres="400" style="--d:.9s;--r:-3deg"><img src="img/entera-400-sm.webp" srcset="img/entera-400-xs.webp 189w, img/entera-400-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 400 g<small>instantánea</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Monte Lácteos 800 g" data-p="monte" data-pres="800" style="--d:0s;--r:4deg"><img src="img/montelacteos-800-sm.webp" srcset="img/montelacteos-800-xs.webp 181w, img/montelacteos-800-sm.webp 362w" sizes="(min-width: 900px) 200px, 150px" alt="" width="362" height="480" loading="lazy"><span class="flota__tag flota__tag--rojo">Monte Lácteos<small>vitaminas A D C E</small></span></button>
+      <button class="flota flota--grande" type="button" aria-label="Entera, pouch de 800 g" data-p="entera" data-pres="800" style="--d:1.4s;--r:6deg"><img src="img/entera-800-sm.webp" srcset="img/entera-800-xs.webp 189w, img/entera-800-sm.webp 377w" sizes="(min-width: 900px) 200px, 150px" alt="" width="377" height="480" loading="lazy"><span class="flota__tag">Entera · 800 g<small>instantánea</small></span></button>
+      <button class="flota" type="button" aria-label="Descremada, caja de 30 sticks" data-p="descremada" data-pres="caja30" style="--d:.6s;--r:-6deg"><img src="img/descremada-caja-sm.webp" srcset="img/descremada-caja-xs.webp 208w, img/descremada-caja-sm.webp 416w" sizes="(min-width: 900px) 200px, 150px" alt="" width="416" height="480" loading="lazy"><span class="flota__tag">Descremada · caja<small>x 30 y x 100</small></span></button>
+      <button class="flota" type="button" aria-label="Bolsa de 25 kg" data-p="entera" data-pres="25" style="--d:1.1s;--r:3deg"><img src="img/bolsa-25kg-sm.webp" srcset="img/bolsa-25kg-xs.webp 183w, img/bolsa-25kg-sm.webp 365w" sizes="(min-width: 900px) 200px, 150px" alt="" width="365" height="480" loading="lazy"><span class="flota__tag">Bolsa 25 kg<small>entera y descremada</small></span></button>
     </div>
     <div class="ficha rv">
       <div class="ficha__tabs" role="tablist" aria-label="Productos">
@@ -485,7 +492,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
         <div class="ficha__info">
           <p class="ficha__marca" id="ficha-marca">Lácteos Monte Cristo</p>
           <h3 class="ficha__nombre" id="ficha-nombre">Leche en polvo entera</h3>
-          <p class="ficha__desc" id="ficha-desc">Fortificada con vitaminas A y D. [Descripción que pasa Paula]</p>
+          <p class="ficha__desc" id="ficha-desc">Leche entera en polvo instantánea. Calidad excepcional para consumo hogareño o industrial.</p>
           <div class="ficha__pres">
             <span>Presentación:</span>
             <div id="ficha-pres" class="ficha__chips"></div>
@@ -495,16 +502,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
         </div>
       </div>
     </div>
-    <p class="aviso-legal">Monte Lácteos es un polvo para preparar bebida láctea. No es leche ni sustituto de la leche.</p>
   </div>
   <svg class="ola ola--abajo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 V30 Q 360 70 720 30 T 1440 30 V0 Z"/></svg>
 </section>
 
 <!-- PROCESO -->
-<section class="seccion proceso" id="proceso">
+<section class="seccion proceso" id="empresa">
   <div class="contenedor">
     <header class="titulo titulo--centro rv">
-      <p class="cursiva">Cómo la hacemos</p>
+      <p class="cursiva">La empresa</p>
       <h2>Del campo a tu mesa</h2>
     </header>
     <ol class="pasos rv">
@@ -512,7 +518,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
         <span class="paso__num" aria-hidden="true">1</span>
         <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span>
         <h3>Leche fresca</h3>
-        <p>[Origen de la leche: de dónde viene, lo cuenta Paula]</p>
+        <p>Todo empieza por la leche, la materia prima de cada uno de nuestros productos.</p>
       </li>
       <li class="paso" style="--i:1">
         <span class="paso__num" aria-hidden="true">2</span>
@@ -524,13 +530,13 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
         <span class="paso__num" aria-hidden="true">3</span>
         <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>
         <h3>Envasado</h3>
-        <p>Pouch de 400 y 800 g, sobres de 5 g y cajas de 30 sobres.</p>
+        <p>Pouch de 400 y 800 g, sticks de 5 g en cajas de 30 y 100, y bolsas de 25 kg.</p>
       </li>
       <li class="paso" style="--i:3">
         <span class="paso__num" aria-hidden="true">4</span>
         <span class="paso__icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1.5 17a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1z"/><path d="M6.6 9h10.8"/></svg></span>
         <h3>A tu mesa</h3>
-        <p>Una cucharada, agua y listo. El paquete de 800 g rinde hasta 6 litros.</p>
+        <p>Instantánea: se disuelve al momento, en casa o en la industria.</p>
       </li>
     </ol>
   </div>
@@ -570,7 +576,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
     <div class="pie__probaste-in">
       <div class="pie__texto rv">
         <p class="cursiva">¿Ya la probaste?</p>
-        <p class="pie__frase">Una cucharada, y rinde hasta 6 litros.</p>
+        <p class="pie__frase">Tecnología que nutre.</p>
         <a class="btn btn--azul" href="#productos">Ver productos</a>
       </div>
       <div class="pie__packs" aria-hidden="true">
@@ -595,7 +601,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
       </div>
       <div>
         <h3>Sitio</h3>
-        <ul><li><a href="#productos">Productos</a></li><li><a href="#proceso">Cómo la hacemos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+        <ul><li><a href="#productos">Productos</a></li><li><a href="#empresa">La empresa</a></li><li><a href="#contacto">Contacto</a></li></ul>
       </div>
       <div>
         <h3>Contacto</h3>
@@ -609,6 +615,6 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   </div>
 </footer>
 
-<script src="js/main.js?v=5" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </body>
 </html>

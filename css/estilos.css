@@ -7,8 +7,8 @@
 
 :root{
   --azul:#0B4EA2; --azul2:#1A6FD1; --celeste:#CFE6FB; --leche:#F4F9FE;
-  --tinta:#0E2A4D; --suave:#4A6380; --linea:#D7E6F5; --rojo:#1B7F55; --rojo-osc:#146A46; --verde-logo:#6CC896;
-  --verde:#1B7F55; --ml:#1250C8;
+  --tinta:#0E2A4D; --suave:#4A6380; --linea:#D7E6F5; --rojo:#008256; --rojo-osc:#006B47; --verde-logo:#6CC896;
+  --verde:#008256; --ml:#1250C8;
   --pad:clamp(20px,4.6vw,64px); --aire:clamp(72px,10vw,140px);
   --ancho:1240px; --barra:72px; --radio:24px;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -61,7 +61,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 /* portada */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);background:#fff}
 .hero__texto{padding:40px var(--pad) 36px;display:flex;flex-direction:column;gap:16px}
-.hero__titulo{font-size:clamp(40px,10.5vw,76px);color:var(--azul)}
+.hero__titulo{font-size:clamp(36px,9.2vw,58px);color:var(--azul)}
 .linea{display:block;overflow:hidden;padding-bottom:.06em}
 .linea>span{display:block}
 .hero__bajada{font-size:clamp(17px,1.5vw,20px);color:var(--suave);max-width:520px}
@@ -103,6 +103,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .marca.visto .marca__packs{animation:flotar 6s ease-in-out infinite}
 .marca--ml.visto .marca__packs{animation-delay:-3s}
 .marca--mc .marca__packs img+img{height:160px;margin-left:-30px}
+.marca__packs--tres{justify-content:center}.marca__packs--tres img:nth-child(1){height:180px}.marca__packs--tres img:nth-child(2){height:140px;margin-left:-34px}.marca__packs--tres img:nth-child(3){height:100px;margin-left:-26px}
 @media (hover:hover){.marca:hover .marca__packs img{transform:translateY(-8px) rotate(-2deg)}}
 @media (min-width:768px){
   .marcas__grilla{grid-template-columns:1fr 1fr}
@@ -112,6 +113,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
   .marca__packs img{height:240px}
   .marca--mc .marca__packs img{height:220px}
   .marca--mc .marca__packs img+img{height:140px;margin-left:-40px}
+  .marca__packs--tres{justify-content:flex-end}
+  .marca__packs--tres img:nth-child(1){height:205px}
+  .marca__packs--tres img:nth-child(2){height:160px;margin-left:-40px}
+  .marca__packs--tres img:nth-child(3){height:112px;margin-left:-30px}
 }
 @media (min-width:768px) and (max-width:1023px){.marca{grid-template-columns:minmax(0,1fr)}.marca__texto{padding:40px 28px 0}.marca__packs{padding:10px 20px 0}}
 
@@ -121,11 +126,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .ola--arriba{top:-45px}
 .ola--abajo{bottom:-45px;fill:var(--celeste)}
 .titulo__ayuda{font-size:15px;font-weight:700;color:var(--suave);margin-top:4px}
-.flotan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.5vw,22px);margin:0 auto clamp(28px,4vw,44px);padding:24px 0 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.flotan{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,.8vw,12px);margin:0 auto clamp(28px,4vw,44px);padding:24px 0 8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 .flotan::-webkit-scrollbar{display:none}
 .flota{flex:none;position:relative;border:0;background:none;padding:0 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;scroll-snap-align:center;animation:flota 4.5s ease-in-out var(--d) infinite;touch-action:manipulation}
-.flota img{height:clamp(130px,15vw,200px);width:auto;transform:rotate(var(--r));filter:drop-shadow(0 18px 18px rgba(0,30,80,.24));transition:transform .4s cubic-bezier(.3,1.4,.55,1),filter .3s}
-.flota--grande img{height:clamp(155px,18vw,240px)}
+.flota img{height:clamp(130px,12vw,175px);width:auto;transform:rotate(var(--r));filter:drop-shadow(0 18px 18px rgba(0,30,80,.24));transition:transform .4s cubic-bezier(.3,1.4,.55,1),filter .3s}
+.flota--grande img{height:clamp(150px,14.5vw,210px)}
 .flota__tag{position:relative;z-index:1;margin-top:-12px;transform:rotate(calc(var(--r) * -.5));background:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:13px;line-height:1.2;white-space:nowrap;color:var(--azul);box-shadow:0 8px 18px rgba(0,30,80,.15);display:flex;flex-direction:column;align-items:center}
 .flota__tag small{font-weight:700;font-size:12px;color:var(--suave)}
 .flota__tag--rojo{color:var(--rojo)}

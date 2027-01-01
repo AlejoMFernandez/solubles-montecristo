@@ -66,36 +66,40 @@
   }
 
   /* ---------- ficha de productos ---------- */
+  var BOLSA = { id: '25', label: 'Bolsa 25 kg', img: BASE + 'img/bolsa-25kg.webp', alt: 'Bolsa de 25 kg de leche en polvo Lácteos Monte Cristo', datos: [['25 kg', 'por bolsa'], ['Industria', 'consumo industrial']] };
   var PRODUCTOS = {
     entera: {
       marca: 'Lácteos Monte Cristo',
-      nombre: 'Leche en polvo entera',
-      desc: 'Fortificada con vitaminas A y D. [Descripción que pasa Paula]',
+      nombre: 'Leche entera en polvo',
+      desc: 'Leche entera en polvo instantánea. Calidad excepcional para consumo hogareño o industrial.',
       circulo: '#CFE6FB',
       pres: [
-        { id: '400', label: '400 g', img: BASE + 'img/entera-400.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 400 g', datos: [['3 L', 'rinde el paquete'], ['A + D', 'vitaminas']] },
-        { id: '800', label: '800 g', img: BASE + 'img/entera-800.webp', alt: 'Leche en polvo entera Lácteos Monte Cristo 800 g', datos: [['6 L', 'rinde el paquete'], ['A + D', 'vitaminas']] }
+        { id: '400', label: 'Pouch 400 g', img: BASE + 'img/entera-400.webp', alt: 'Leche entera en polvo instantánea Lácteos Monte Cristo, pouch de 400 g', datos: [['400 g', 'pouch instantánea'], ['x 10', 'unidades por caja']] },
+        { id: '800', label: 'Pouch 800 g', img: BASE + 'img/entera-800.webp', alt: 'Leche entera en polvo instantánea Lácteos Monte Cristo, pouch de 800 g', datos: [['800 g', 'pouch instantánea'], ['x 10', 'unidades por caja']] },
+        BOLSA
       ],
       inicial: '800'
     },
     descremada: {
       marca: 'Lácteos Monte Cristo',
-      nombre: 'Leche en polvo descremada instantánea',
-      desc: 'Instantánea, en sobre individual o caja de 30. [Descripción que pasa Paula]',
+      nombre: 'Leche descremada en polvo',
+      desc: 'Instantánea, en sticks de 5 g para el día a día y en bolsas de 25 kg para la industria.',
       circulo: '#E3EDFA',
       pres: [
-        { id: 'sobre', label: 'Sobre 5 g', img: BASE + 'img/descremada-sobre.webp', alt: 'Leche en polvo descremada instantánea, sobre de 5 g', datos: [['5 g', 'por sobre'], ['Instantánea', 'se disuelve rápido']] },
-        { id: 'caja', label: 'Caja de 30', img: BASE + 'img/descremada-caja.webp', alt: 'Caja de 30 sobres de leche descremada instantánea', datos: [['30', 'sobres de 5 g'], ['150 g', 'por caja']] }
+        { id: 'stick', label: 'Stick 5 g', img: BASE + 'img/descremada-sobre.webp', alt: 'Stick de 5 g de leche descremada en polvo instantánea', datos: [['5 g', 'por stick'], ['Instantánea', 'se disuelve al momento']] },
+        { id: 'caja30', label: 'Caja x 30', img: BASE + 'img/descremada-caja.webp', alt: 'Caja de 30 sticks de leche descremada instantánea', datos: [['x 30', 'sticks de 5 g'], ['150 g', 'por caja']] },
+        { id: 'caja100', label: 'Caja x 100', img: BASE + 'img/descremada-caja.webp', alt: 'Caja de sticks de leche descremada instantánea', datos: [['x 100', 'sticks de 5 g'], ['500 g', 'por caja']] },
+        { id: '25', label: 'Bolsa 25 kg', img: BOLSA.img, alt: 'Bolsa de 25 kg de leche descremada en polvo', datos: BOLSA.datos }
       ],
-      inicial: 'caja'
+      inicial: 'stick'
     },
     monte: {
       marca: 'Monte Lácteos',
       nombre: 'Bebida láctea fortificada',
-      desc: 'Polvo para preparar bebida láctea, fortificado con vitaminas A, D, C y E. No es sustituto de la leche. [Descripción que pasa Paula]',
+      desc: 'Polvo para preparar bebida láctea fortificada con vitaminas A, D, C y E. Rica, fácil de preparar y ¡rinde más!',
       circulo: '#D6F1E3',
       pres: [
-        { id: '800', label: '800 g', img: BASE + 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['6 L', 'rinde el paquete'], ['A·D·C·E', 'vitaminas']] }
+        { id: '800', label: '800 g', img: BASE + 'img/montelacteos-800.webp', alt: 'Monte Lácteos bebida láctea fortificada 800 g', datos: [['A·D·C·E', 'vitaminas'], ['800 g', 'por paquete']] }
       ],
       inicial: '800'
     }
@@ -104,7 +108,7 @@
   var ANCHOS = {
     'entera-400': [377, 503, 707], 'entera-800': [377, 503, 707],
     'descremada-sobre': [326, 434, 611], 'descremada-caja': [416, 555, 780],
-    'montelacteos-800': [362, 482, 678]
+    'montelacteos-800': [362, 482, 678], 'bolsa-25kg': [365, 487, 685]
   };
   var tabs = $$('.ficha__tabs [role="tab"]');
   var panel = $('#ficha-panel');
